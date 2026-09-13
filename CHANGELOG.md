@@ -5,6 +5,8 @@ includes a short user-oriented description.
 
 ## 0.1 First Beta Release
 
++ Update to solidpod 1.0.22 and solidui 1.0.41 [0.1.14 20260914 gjw]
++ Remember the window size between sessions [0.1.13 20260913 gjw]
 + Remove redundent labesl in domains list [0.1.12 20260710 gjw]
 + Add a unit tests [0.1.11 20260710 gjw]
 + Remove redundant 'cannot restore' messages [0.1.10 20260710 gjw]
