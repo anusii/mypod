@@ -153,7 +153,7 @@ security-key flow shown in the status bar.
 MyPod authenticates with Solid-OIDC, which requires a public **client
 identifier document** plus a web **redirect handler**. Following the
 same convention as the
-[solidpod example](https://anushkavidanage.github.io/solidpod/example/client-profile.jsonld),
+[solidpod](https://github.com/anusii/solidpod) example app,
 these are hosted on **GitHub Pages** rather than on any one Solid
 server, so they are publicly reachable by every login server. The two
 files live in the Flutter `web/` folder, so `flutter build web`
