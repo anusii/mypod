@@ -1,0 +1,95 @@
+# From the gjwgit/fluttertmpl Copier template. Values come from
+# .copier-answers.yml. Local edits are kept by `copier update`, which
+# merges template changes in.
+
+name: mypod
+summary: Manage your Solid account, Pods, and app profiles.
+description: |
+  MyPod is an app-independent tool for managing your Solid account. It
+  wraps the Community Solid Server account management API in a familiar
+  Solid app so you can create accounts, provision Pods, change
+  passwords, and curate your app profiles without leaving the app.
+
+  Your Pod sits in a personal Data Vault on a Solid server in the
+  cloud, where you stay in control of your data.
+
+# 20260924 gjw Named explicitly rather than relying on snapcraft finding
+# snap/gui/icon.png by convention. This is the icon the Snap Store shows
+# beside the listing, and the store limits it to 256kB.
+#
+# 20261118 gjw The icon lives with the other app icons in assets/images
+# rather than as a copy in snap/gui that was easily left out. The store
+# wants it square and at most 512x512, which app_icon.png often is not,
+# so `make icons` derives app_icon_square.png from it when missing.
+# snapcraft still installs it as meta/gui/icon.png for the desktop file.
+
+icon: assets/images/app_icon_square.png
+
+base: core24
+grade: stable
+confinement: strict
+
+# 20261030 gjw The version is read from pubspec.yaml by the
+# override-build below rather than repeated here, so it cannot drift.
+# The part dumps the prebuilt bundle, which holds no pubspec, so it is
+# read from the project folder.
+
+adopt-info: mypod
+
+apps:
+  mypod:
+    command: mypod
+    extensions: [gnome] # gnome includes the libraries required by flutter
+    plugs:
+      - desktop
+      - desktop-legacy
+      - home
+      - network
+      - opengl
+
+      # 20260924 gjw solidpod keeps the security key through
+      # flutter_secure_storage, which on GNU/Linux is libsecret talking to
+      # gnome-keyring over the org.freedesktop.Secret.Service D-Bus name.
+      # Without this plug AppArmor blocks that call and login stops at
+      # "Cannot access secure storage ... An AppArmor policy prevents this
+      # sender from sending this message to this recipient".
+      #
+      # NOT AUTO-CONNECTED. Unlike the other plugs here this one needs
+      # either a snap declaration granted by the store reviewers or, for a
+      # locally installed snap, an explicit
+      #
+      #     snap connect mypod:password-manager-service
+      #
+      # so declaring it is necessary but on its own not sufficient.
+
+      - password-manager-service
+      - wayland
+      - x11
+
+# 20260921 gjw The `flutter_secure_storage` package (and maybe
+# `vault_storage`) is used by `solidpod/solidui` to save secrets
+# locally, if the app provides this option to the user to do so. Thus
+# `libsecret-1-0` and `libjsoncpp` are required to run the application.
+# See
+#
+# https://github.com/juliansteenbakker/flutter_secure_storage/blob/develop/README.md
+# https://pub.dev/packages/vault_storage/versions/2.2.0#platform-setup
+#
+# 20261029 gjw The app is NOT built here. The installers workflow builds
+# the Flutter Linux release once for the deb, zip, snap and flatpak
+# alike, and this part dumps that bundle, so only the stage packages are
+# needed. To pack a snap locally, `flutter build linux --release` first,
+# with $(DART_DEFINES) and $(OBFUSCATE) as `make flatpak` does.
+
+parts:
+  mypod:
+    source: build/linux/x64/release/bundle
+    plugin: dump
+    override-build: |
+      craftctl default
+      craftctl set version="$(grep '^version:' $CRAFT_PROJECT_DIR/pubspec.yaml | cut -d' ' -f2 | cut -d'+' -f1)"
+    stage-packages:
+      - libgtk-3-0
+      - libjsoncpp-dev
+      - libsecret-1-0
+      - libssl3

@@ -5,6 +5,7 @@ includes a short user-oriented description.
 
 ## 1.0 Material UI with solidpod 2 and solidui 2
 
++ Move to copier templates [1.0.1 20261219 gjw]
 + Migrate to material_ui with solidpod 2 and solidui 2 [1.0.0 20261219 gjw]
 
 ## 0.1 First Beta Release

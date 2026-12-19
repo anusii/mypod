@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=MyPod
+Comment=Manage your Solid account, Pods, and app profiles
+Exec=mypod
+Icon=${SNAP}/meta/gui/icon.png
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords=solid;pod;account;profile;

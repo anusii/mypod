@@ -1,0 +1,42 @@
+# Changes here will be overwritten by Copier. Change a value with
+# `copier update --data key=value` or by editing it here and running
+# `copier update`.
+_commit: v0.8.17
+_src_path: gh:gjwgit/fluttertmpl
+kind: app
+android: true
+app: mypod
+owner: anusii
+copyright: 2025, Software Innovation Institute ANU
+publisher: Togaware Pty Ltd
+name: MyPod
+summary: Manage your Solid account, Pods, and app profiles
+comment: Manage your Solid account, Pods, and app profiles
+categories:
+- Utility
+keywords:
+- solid
+- pod
+- account
+- profile
+build: {}
+deb: {}
+snap: {}
+windows:
+  appid: 3c863c94-721e-4879-b2c0-52502b428028
+  winget: Togaware
+install:
+  folder: /var/www/html/web/installers/
+  host: solidcommunity.au
+  prod: true
+  url: https://solidcommunity.au/installers/
+stores: {}
+flatpak: null
+description: |
+  MyPod is an app-independent tool for managing your Solid account. It
+  wraps the Community Solid Server account management API in a familiar
+  Solid app so you can create accounts, provision Pods, change
+  passwords, and curate your app profiles without leaving the app.
+
+  Your Pod sits in a personal Data Vault on a Solid server in the
+  cloud, where you stay in control of your data.
