@@ -23,9 +23,8 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
 import 'package:markdown_tooltip/markdown_tooltip.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One row in the Archive list. Shows the archived folder name, an optional
 /// note, and Add/Edit Note, Restore and Delete actions. Restore is disabled

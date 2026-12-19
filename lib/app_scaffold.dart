@@ -23,8 +23,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
+import 'package:material_ui/material_ui.dart';
 import 'package:solidui/solidui.dart';
 
 import 'package:mypod/constants/app.dart';
@@ -136,7 +135,7 @@ class AppScaffold extends StatelessWidget {
         [Australian Solid Community](https://solidcommunity.au) web site.
 
         ''',
-        readmeUrl: 'https://anusii.github.io/mypod',
+        docsUrl: 'https://anusii.github.io/mypod',
       ),
       themeToggle: const SolidThemeToggleConfig(
         enabled: true,

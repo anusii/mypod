@@ -23,9 +23,8 @@
 
 library;
 
-import 'package:flutter/material.dart';
-
 import 'package:markdown_tooltip/markdown_tooltip.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// One row in the Domains list. Shows the domain name, an optional user
 /// note, and Add/Edit Note, Edit Profile, Backup and Archive actions.
