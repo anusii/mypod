@@ -46,9 +46,12 @@ project.
 
 The typical workflow is:
 
-1. **Sign in** to your Solid Pod using the SolidLogin screen on first
-   launch. You can also tap **Register** on the login screen to create
-   an account before you have one.
+1. **Sign in** to your Solid Pod. On first launch MyPod starts straight
+   into the app, where the **Account** screen can create an account
+   before you have one; log in from the status bar. Once this device
+   has been used with a Pod, MyPod starts at the login screen whenever
+   your session has expired, and its close button still goes into the
+   app.
 2. Open the **Account** screen to create a new account with a named
    Pod, change your password, or review account deletion.
 3. Open the **Domains** screen to list every app hosted on your Pod

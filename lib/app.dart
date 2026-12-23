@@ -28,13 +28,20 @@ import 'package:solidui/solidui.dart';
 
 import 'package:mypod/app_scaffold.dart';
 import 'package:mypod/constants/app.dart';
+import 'package:mypod/services/pod_login_record.dart';
 
 // This widget is the root of the application. On startup it will
 // call upon [SolidLogin] to connect to the user's Pod stored within the user's
 // data vault on their chosen Solid server.
 
 class App extends StatelessWidget {
-  const App({super.key});
+  const App({super.key, this.skipLogin = true});
+
+  /// Whether to go straight into the app at start-up, rather than show the
+  /// login page. A saved session that can be restored goes straight in
+  /// either way. See [PodLoginRecord].
+
+  final bool skipLogin;
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +60,14 @@ class App extends StatelessWidget {
         useMaterial3: true,
       ),
 
+      // 20261224 gjw Login is not required to start. On a device that has
+      // never logged in to a Pod from MyPod, start straight in: a new account
+      // can be created without one. Once a Pod has been used, a session that
+      // cannot be restored stops at the login page, whose close button still
+      // goes into the app.
+
       home: SolidLogin(
+        skipLogin: skipLogin,
         title: appTitle.replaceAll(' - ', '\n'),
         image: const AssetImage('assets/images/app_image.jpg'),
         logo: const AssetImage('assets/images/app_icon.png'),
@@ -61,7 +75,7 @@ class App extends StatelessWidget {
         clientId: clientId,
         redirectUris: redirectUris,
         postLogoutRedirectUris: postLogoutRedirectUris,
-        child: appScaffold,
+        child: const PodLoginRecorder(child: appScaffold),
       ),
     );
   }

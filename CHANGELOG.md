@@ -3,6 +3,10 @@
 Noted here are the high level changes for the app. Each update
 includes a short user-oriented description.
 
+## 1.1 Start Without a Pod
+
++ Start into app if no Pod, else Login page if timed out [1.1.0 20261224 gjw]
+
 ## 1.0 Material UI with solidpod 2 and solidui 2
 
 + Move to copier templates [1.0.1 20261219 gjw]

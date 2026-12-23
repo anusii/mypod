@@ -29,6 +29,7 @@ import 'package:window_manager/window_manager.dart';
 
 import 'package:mypod/app.dart';
 import 'package:mypod/constants/app.dart';
+import 'package:mypod/services/pod_login_record.dart';
 
 // Below is the main entry point for the application. For our
 // main() we require [async] because we asynchronously [await] the window
@@ -79,5 +80,10 @@ void main() async {
   // The runApp() function takes the given Widget and makes it the
   // root of the tree of widgets that an app creates.
 
-  runApp(const App());
+  // 20261224 gjw Skip the login page only on a device that has never been
+  // logged in to a Pod from MyPod. See PodLoginRecord.
+
+  final skipLogin = !await PodLoginRecord.seen();
+
+  runApp(App(skipLogin: skipLogin));
 }
