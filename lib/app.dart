@@ -28,20 +28,13 @@ import 'package:solidui/solidui.dart';
 
 import 'package:mypod/app_scaffold.dart';
 import 'package:mypod/constants/app.dart';
-import 'package:mypod/services/pod_login_record.dart';
 
 // This widget is the root of the application. On startup it will
 // call upon [SolidLogin] to connect to the user's Pod stored within the user's
 // data vault on their chosen Solid server.
 
 class App extends StatelessWidget {
-  const App({super.key, this.skipLogin = true});
-
-  /// Whether to go straight into the app at start-up, rather than show the
-  /// login page. A saved session that can be restored goes straight in
-  /// either way. See [PodLoginRecord].
-
-  final bool skipLogin;
+  const App({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -64,10 +57,16 @@ class App extends StatelessWidget {
       // never logged in to a Pod from MyPod, start straight in: a new account
       // can be created without one. Once a Pod has been used, a session that
       // cannot be restored stops at the login page, whose close button still
-      // goes into the app.
+      // goes into the app. solidui 2.3 now keeps the Pod login record and
+      // decides the start-up (skipLogin unset).
 
       home: SolidLogin(
-        skipLogin: skipLogin,
+        // 20261224 gjw Names MyPod's folder on the Pod and its Pod login
+        // record. Without it solidpod named the folder from the app's name,
+        // and the Android label was wrongly todopod, so on Android MyPod's
+        // notes went into TodoPod's todopod/ folder. The label is now mypod.
+
+        appDirectory: 'mypod',
         title: appTitle.replaceAll(' - ', '\n'),
         image: const AssetImage('assets/images/app_image.jpg'),
         logo: const AssetImage('assets/images/app_icon.png'),
@@ -75,7 +74,7 @@ class App extends StatelessWidget {
         clientId: clientId,
         redirectUris: redirectUris,
         postLogoutRedirectUris: postLogoutRedirectUris,
-        child: const PodLoginRecorder(child: appScaffold),
+        child: appScaffold,
       ),
     );
   }

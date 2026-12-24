@@ -24,7 +24,6 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
-import 'package:solidpod/solidpod.dart' show isUserLoggedIn;
 import 'package:solidui/solidui.dart';
 
 import 'package:mypod/constants/app.dart';

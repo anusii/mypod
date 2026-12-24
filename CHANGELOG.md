@@ -5,6 +5,7 @@ includes a short user-oriented description.
 
 ## 1.1 Start Without a Pod
 
++ Pod login record now kept by solidui 2.3 [1.1.1 20261224 gjw]
 + Start into app if no Pod, else Login page if timed out [1.1.0 20261224 gjw]
 
 ## 1.0 Material UI with solidpod 2 and solidui 2

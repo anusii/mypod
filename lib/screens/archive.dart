@@ -25,7 +25,7 @@ library;
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:solidpod/solidpod.dart' show isUserLoggedIn;
+import 'package:solidui/solidui.dart';
 
 import 'package:mypod/screens/archive_tile.dart';
 import 'package:mypod/screens/note_dialog.dart';

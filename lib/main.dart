@@ -29,7 +29,6 @@ import 'package:window_manager/window_manager.dart';
 
 import 'package:mypod/app.dart';
 import 'package:mypod/constants/app.dart';
-import 'package:mypod/services/pod_login_record.dart';
 
 // Below is the main entry point for the application. For our
 // main() we require [async] because we asynchronously [await] the window
@@ -80,10 +79,10 @@ void main() async {
   // The runApp() function takes the given Widget and makes it the
   // root of the tree of widgets that an app creates.
 
-  // 20261224 gjw Skip the login page only on a device that has never been
-  // logged in to a Pod from MyPod. See PodLoginRecord.
+  // 20261224 gjw solidui 2.3 now keeps the Pod login record and decides the
+  // start-up (skipLogin unset): straight in until MyPod has been logged in to
+  // a Pod on this device, then the login page whenever the saved session
+  // cannot be restored.
 
-  final skipLogin = !await PodLoginRecord.seen();
-
-  runApp(App(skipLogin: skipLogin));
+  runApp(const App());
 }
